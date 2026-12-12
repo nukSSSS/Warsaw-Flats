@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://localhost:5050 http://127.0.0.1:5050 https://objective-paintings-beverages-scales.trycloudflare.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Вопросы и ответы о Warsaw Flats: бот, рейтинг, отчёт, сайт, как самому проверить район.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Warsaw Flats — вопросы и ответы</title>
+<link rel="stylesheet" href="app.css?v=d71407608d5f">
+<link rel="stylesheet" href="ds.css?v=d71407608d5f">
+<style>
+  /* «Вопросы и ответы» (06.12.2026): справка из Notion-гида и «Обучения» в оболочке
+     «Конфиденциальности»; вопросы раскрываются, поиск по тексту. Тексты RU/PL — help.js. */
+  html, body { height: auto; min-height: 100%; }
+  body { display: block; background: var(--plane); }
+  .pv-wrap { box-sizing: border-box; width: 100%; max-width: 720px; margin: 0 auto;
+             padding: 40px 20px 32px; display: flex; flex-direction: column; gap: 20px; }
+  .pv-h1 { margin: 0; font-size: var(--fs-h1); font-weight: 700; letter-spacing: -.2px; }
+  #pv-body { display: flex; flex-direction: column; gap: 12px; }
+  .pv-card { box-sizing: border-box; padding: 20px; background: var(--surface);
+             border: 1px solid var(--line); border-radius: var(--r-panel);
+             display: flex; flex-direction: column; gap: 10px; }
+  .pv-card h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .pv-card p, .pv-card li { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--ink-2); }
+  .pv-card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .brand-home[href] { text-decoration: none; }
+  @media (max-width: 760px) {
+    .top { padding: 10px 16px; } .brand-home { display: inline-flex; }
+    .pv-wrap { padding: 24px 16px 24px; }
+  }
+  /* Редизайн 03.12.2026 (итоговая сверка): белые карточки с тенью без рамки,
+     подписи разделов обычными буквами, заголовок как на оценке */
+  .pv-wrap { padding-top: 48px; }
+  .pv-h1 { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .pv-card { border: 0; border-radius: 18px; box-shadow: var(--shadow); padding: 22px 24px; }
+  .pv-card h2 { font-size: 17px; font-weight: 800; color: var(--ink); }
+  .pv-card a { color: var(--accent-ink); text-decoration: none; font-weight: 600; }
+  .pv-card a:hover { text-decoration: underline; }
+  .hl-lead { margin: -8px 0 0; color: var(--ink-2); font-size: 17px; }
+  .hl-search { height: 44px; }
+  .hl-toc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hl-toc a { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--surface);
+    border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600; }
+  .hl-toc a:hover { border-color: var(--accent); }
+  .pv-card { scroll-margin-top: 80px; gap: 0; }
+  .pv-card h2 { margin-bottom: 6px; }
+  .hl-q { border-top: 1px solid var(--line); }
+  .hl-q summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 12px 0; font-weight: 600; color: var(--ink); }
+  .hl-q summary::-webkit-details-marker { display: none; }
+  .hl-q summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+    margin: -4px 4px 0 0; transform: rotate(45deg); transition: transform .15s; }
+  .hl-q[open] summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .hl-a { padding: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
+  .hl-a p, .hl-a li { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--ink-2); }
+  .hl-a ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  @media (max-width: 760px) { .pv-wrap { padding-top: 24px; } .pv-h1 { font-size: 30px; } .pv-card { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <a class="brand-home" href="homepage.html"><svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--accent-fill)"/><path d="M6 13 11 23.5l5-8.5 5 8.5 5-10.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 10.8 16 7.4l4 3.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Warsaw&nbsp;Flats</a>
+    <span class="count" data-i18n="pv_header">Вопросы и ответы</span>
+  </div>
+  <nav class="top-nav">
+    <a href="app.html" data-i18n="nav_flats">Квартиры</a>
+    <a href="valuate.html" data-i18n="nav_val">Оценить квартиру</a>
+    <a href="report-example.html" data-i18n="nav_rep">Пример отчёта</a>
+    <a href="list-apartment.html" data-i18n="nav_sell">Продать</a>
+    <a href="help.html" aria-current="page" data-i18n="nav_help">Справка</a>
+  </nav>
+  <div class="top-right">
+    <button id="lang" class="ghost" title="Język / Язык">PL</button>
+    <button id="theme" class="ghost" data-i18n-title="theme_t" data-i18n-aria="theme_t"
+            title="Светлая / тёмная тема" aria-pressed="false">◐</button>
+    <a class="tg-login" id="tg-login" href="https://t.me/Flats_Warsaw_Bot?start=profile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9-8.2c.4-.3-.1-.5-.6-.2L6.3 12.6 1.5 11c-1-.3-1-1 .2-1.5L20.6 2.3c.9-.3 1.6.2 1.3 2Z"/></svg><span data-i18n="tg_login">Войти через Telegram</span></a>
+    <div class="profile" id="profile">
+      <button id="profile-btn" class="ghost profile-btn" type="button"
+              aria-haspopup="true" aria-expanded="false" aria-controls="profile-menu"
+              data-i18n-aria="profile_a" aria-label="Профиль: избранное и скрытые">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+        </svg>
+        <span class="profile-dot" id="profile-dot" hidden></span>
+      </button>
+      <!-- Меню профиля по макету «Мой профиль» (канвас, 29.09) — одинаковое на всех
+           страницах; тексты и счётчики — site-ui.js::initProfile (на app.html —
+           app.js: там «Избранное»/«Скрытые» — переключатели списка). -->
+      <div class="ds-popover profile-menu" id="profile-menu" hidden>
+        <div class="ds-popover__head"><span class="ds-note" id="menu-status" data-i18n="profile_device">Это устройство · без входа</span></div>
+        <div class="ds-popover__body menu-list">
+          <a class="menu-row" id="menu-profile" href="profile.html"><span data-i18n="menu_profile">Мой профиль</span></a>
+          <a class="menu-row" id="menu-fav" href="app.html?view=fav"><span data-i18n="menu_fav">Избранное</span><span class="ds-pill__count menu-badge" hidden>0</span></a>
+          <a class="menu-row" id="menu-hidden" href="app.html?view=hidden"><span data-i18n="menu_hidden">Скрытые</span><span class="ds-pill__count menu-badge" hidden>0</span></a>
+          <a class="menu-row" id="menu-places" href="app.html#places"><span data-i18n="menu_places">Мои места</span><span class="ds-pill__count menu-badge" hidden>0</span></a>
+          <a class="menu-row menu-row--sub" id="menu-help" href="help.html"><span data-i18n="menu_help">Справка</span></a>
+          <a class="menu-row menu-row--sub" id="menu-privacy" href="privacy.html"><span data-i18n="menu_privacy">Конфиденциальность</span></a>
+        </div>
+        <div class="ds-popover__foot" id="menu-login-foot">
+          <a class="ds-btn ds-btn--link menu-login" href="https://t.me/Flats_Warsaw_Bot?start=profile" target="_blank" rel="noopener" data-i18n="menu_login">Войти через Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="pv-wrap">
+  <h1 class="pv-h1" data-i18n="pv_h1">Вопросы и ответы</h1>
+  <p class="hl-lead" data-i18n="hl_lead">Как пользоваться ботом и сайтом, как читать рейтинг и отчёт, как самому проверить район.</p>
+  <input class="ds-input hl-search" id="hl-q" type="search" autocomplete="off" data-i18n-ph="hl_ph" data-i18n-aria="hl_ph" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам">
+  <nav class="hl-toc" id="hl-toc" aria-label="Разделы"></nav>
+  <div id="pv-body"></div>
+  <p class="ds-note hl-empty" id="hl-empty" hidden data-i18n="hl_empty">Ничего не нашлось. Напишите вопрос боту — ответим.</p>
+</main>
+
+<script src="help.js?v=d71407608d5f" type="module"></script>
+</body>
+</html>

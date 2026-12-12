@@ -1,0 +1,94 @@
+/* valuate.css — раскладка страницы «Оценить квартиру». Внешний вид элементов —
+   компоненты дизайн-системы ds.css (ds-field, ds-input, ds-chip, ds-range-row,
+   ds-score, ds-bars, ds-facts, ds-btn); здесь только где что стоит.
+   Эталон — макет «Оценить квартиру» (Artifact «Warsaw Flats — Мои места и
+   профиль», экраны 8–9); сверка — design_check/check.py valuate. */
+
+/* Обычная страница, не «оболочка» app.html с внутренним скроллом */
+html, body { height: auto; min-height: 100%; }
+body { display: block; background: var(--plane); }
+
+.val-wrap {
+  box-sizing: border-box; width: 100%; max-width: 1040px; margin: 0 auto;
+  padding: 40px 20px 0; display: flex; flex-direction: column; gap: 28px;
+}
+.val-hero { display: flex; flex-direction: column; gap: 10px; max-width: 640px; }
+.val-hero h1 { margin: 0; font-size: var(--fs-h1); font-weight: 700; letter-spacing: -.2px; }
+.val-hero p { margin: 0; font-size: var(--fs-body); line-height: 1.55; color: var(--ink-2); }
+
+.val-main { display: grid; grid-template-columns: minmax(0, 440px); gap: 40px; align-items: start; }
+.val-main:has(#v-result:not([hidden])) { grid-template-columns: 440px minmax(0, 1fr); }
+
+.val-form { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.val-actions { display: flex; align-items: center; gap: 12px; }
+.val-err { color: var(--bad); font-size: var(--fs-meta); }
+
+.val-result {
+  box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; padding: 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel);
+}
+.val-result-title { margin: 0; font-size: var(--fs-h2); font-weight: 600; }
+.val-warn { color: var(--bad); }
+
+.mkt-foot { padding: 24px 0 32px; border-top: 1px solid var(--line); text-align: center; }
+.mkt-foot a { color: var(--ink-2); font-size: 13px; }
+
+.brand-home[href] { text-decoration: none; }
+
+@media (max-width: 760px) {
+  /* app.css на узком экране прячет название и сжимает шапку — это ради
+     вкладок и фильтров app.html; здесь места хватает, шапка как на макете */
+  .top { padding: 10px 16px; }
+  .brand-home { display: inline-block; }
+  .count { font-size: 13px; }
+  .ghost { padding: 5px 10px; }
+  .profile-btn { padding: 0; }
+  .top-right { gap: 10px; }
+  .val-wrap { padding: 24px 16px 0; }
+  .val-main, .val-main:has(#v-result:not([hidden])) { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+
+/* «Полный отчёт по этой квартире» под результатом (19.10.2026, макет «Отчёт: где открыть») */
+.val-report { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; padding: 18px 20px;
+  border-radius: var(--r-panel); background: var(--yes-bg); border: 1px solid var(--yes-line); }
+.val-report h3 { margin: 0; font-size: 17px; }
+.val-report ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.val-report li::marker { color: var(--ink-3); }
+.val-report-btns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ссылка на лендинг «зачем» под вводным текстом (20.10.2026) */
+.val-rep { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel, 10px); padding: 16px 18px; }
+.val-rep h3 { margin: 0; font-size: 15px; }
+.val-rep p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.val-rep .ds-btn { margin-top: 4px; }
+
+/* Редизайн 03.12.2026: форма — белая карточка слева, справа — что будет в отчёте
+   (после оценки на этом месте результат); подписи разделов обычными буквами */
+.val-wrap { max-width: 1120px; padding-top: 48px; gap: 32px; }
+.val-hero { max-width: 720px; }
+.val-hero h1 { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.val-hero p { font-size: 17px; }
+.val-main, .val-main:has(#v-result:not([hidden])) { grid-template-columns: minmax(0, 580px) minmax(0, 1fr); gap: 32px; }
+.val-form { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 28px; gap: 28px; }
+.val-form .ds-section-label { text-transform: none; letter-spacing: 0; font-size: 17px; font-weight: 800; color: var(--ink); }
+.val-form .ds-input { border-radius: 10px; min-height: 44px; }
+.val-submit { width: 100%; height: 52px; font-size: 16px; font-weight: 800; border-radius: 12px; }
+.val-actions { flex-direction: column; align-items: stretch; }
+.val-result[hidden] { display: none; }
+.val-result { border: 0; border-radius: 18px; box-shadow: var(--shadow); padding: 24px; position: sticky; top: 20px; }
+.val-rep { position: sticky; top: 20px; border: 0; border-radius: 18px; box-shadow: var(--shadow); padding: 24px; gap: 12px; margin: 0; }
+.val-rep h3 { font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.val-rep-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.val-rep-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.val-rep-list li::before { content: "✓"; flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; font-weight: 800; color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--surface)); }
+.val-main:has(#v-result:not([hidden])) .val-rep { display: none; }
+.mkt-foot { border-top: 0; }
+@media (max-width: 760px) {
+  .val-main, .val-main:has(#v-result:not([hidden])) { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .val-hero h1 { font-size: 30px; } .val-hero p { font-size: 15.5px; }
+  .val-form { padding: 20px 16px; }
+  .val-rep, .val-result { position: static; }
+  .top { padding: 0 16px; }
+}
